@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}h1{color:#6c3ec4}h2{margin-top:28px}nav a{margin-right:14px;color:#6c3ec4}footer{margin-top:40px;font-size:13px;color:#666}</style><title>Conectando… · Tá, E Se Fosse!</title></head><body>
+<h1>Conectando ao estúdio…</h1>
+<p id="msg">Levando a autorização para o estúdio neste computador.</p>
+<script>
+  // O login do TikTok volta aqui com ?code=…&state=…; repassamos para o estúdio local (só funciona no PC do estúdio).
+  var q = location.search;
+  if (q.indexOf("code=") >= 0 || q.indexOf("error=") >= 0) {
+    location.replace("http://127.0.0.1:8810/api/tiktok/retorno" + q);
+  } else {
+    document.getElementById("msg").textContent = "Nada para conectar. / Nothing to connect.";
+  }
+</script>
+</body></html>
